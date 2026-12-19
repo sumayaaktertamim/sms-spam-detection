@@ -1,15 +1,18 @@
-
+import os
 import streamlit as st
 import pickle
 import string
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
+# Get the current file directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Load trained model
-with open("spam_model.pkl", "rb") as file:
+with open(os.path.join(BASE_DIR, "spam_model.pkl"), "rb") as file:
     model = pickle.load(file)
 
 # Load TF-IDF vectorizer
-with open("tfidf_vectorizer.pkl", "rb") as file:
+with open(os.path.join(BASE_DIR, "tfidf_vectorizer.pkl"), "rb") as file:
     tfidf = pickle.load(file)
 
 
