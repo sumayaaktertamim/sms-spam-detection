@@ -1,11 +1,12 @@
+
 import os
 import streamlit as st
 import pickle
 import string
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
-# Get the current file directory
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Get the project root directory
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Load trained model
 with open(os.path.join(BASE_DIR, "spam_model.pkl"), "rb") as file:
@@ -15,16 +16,13 @@ with open(os.path.join(BASE_DIR, "spam_model.pkl"), "rb") as file:
 with open(os.path.join(BASE_DIR, "tfidf_vectorizer.pkl"), "rb") as file:
     tfidf = pickle.load(file)
 
-
 # Website title
 st.title("SMS Spam Detector")
 
 st.write("Check whether your SMS message is Spam or Normal.")
 
-
 # Message input
 message = st.text_area("Enter your SMS message:")
-
 
 # Prediction button
 if st.button("Predict"):
